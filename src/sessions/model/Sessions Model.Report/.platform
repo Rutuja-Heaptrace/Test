@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Sessions Model"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b7c7fdfb-1080-4586-b23f-0dc55dec6dca"
+  }
+}

@@ -1,0 +1,11 @@
+relationship f3ad4832-a017-4aeb-9bec-84817730ac20
+	fromColumn: 'Fact Sessions'.'Coach ID'
+	toColumn: 'Dim Coach'.'Coach ID'
+
+relationship 843299f5-006d-4107-a20b-dce287bcc437
+	fromColumn: 'Fact Sessions'.'Client ID'
+	toColumn: 'Dim Client'.'Client ID'
+
+relationship 0cb8dffc-3e14-40b0-bd4b-aea53fc11735
+	fromColumn: 'Fact Sessions'.'Program ID'
+	toColumn: 'Dim Program'.'Program ID'

@@ -1,0 +1,130 @@
+/// Dummy coaching sessions, one row per session
+table 'Fact Sessions'
+	lineageTag: d81fd7b4-f240-466a-ab50-0783ce1f07ef
+
+	/// Number of sessions in the current filter context
+	measure 'Total Sessions' = COUNTROWS('Fact Sessions')
+		formatString: #,0
+		lineageTag: ebb85267-03ed-4634-97db-9420b2f3d9f1
+
+	/// Number of sessions with status Completed
+	measure 'Completed Sessions' = CALCULATE([Total Sessions], 'Fact Sessions'[Status] = "Completed")
+		formatString: #,0
+		lineageTag: 196f1ee9-93bb-45d2-b57f-2b33ed6400ae
+
+	/// Total session time in hours
+	measure 'Total Hours' = DIVIDE(SUM('Fact Sessions'[Duration Minutes]), 60)
+		formatString: #,0.0
+		lineageTag: 69927dd6-58e7-4947-b88b-9f6f7124e7bc
+
+	/// Number of distinct coaches with at least one session
+	measure 'Active Coaches' = DISTINCTCOUNT('Fact Sessions'[Coach ID])
+		formatString: #,0
+		lineageTag: f8ef6b67-db76-4c0b-93ee-c6ed3a051cda
+
+	/// Unique identifier of the session
+	column 'Session ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: d83b1e37-1701-48ac-a474-2346c1bf42a4
+		summarizeBy: none
+		sourceColumn: Session ID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date the session took place or is scheduled
+	column 'Session Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c7975ecd-0c5d-4b97-b41f-4490db19a976
+		summarizeBy: none
+		sourceColumn: Session Date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Coach who ran the session
+	column 'Coach ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 98ef89f2-9a64-4bce-86dd-66f6b4541311
+		summarizeBy: none
+		sourceColumn: Coach ID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Client who attended the session
+	column 'Client ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 712ee78c-c068-46cf-9980-dc393eda7a06
+		summarizeBy: none
+		sourceColumn: Client ID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Program the session belongs to
+	column 'Program ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: edffef89-bcb6-439a-b707-92a436e313f1
+		summarizeBy: none
+		sourceColumn: Program ID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Completed, Cancelled or Scheduled
+	column 'Status'
+		dataType: string
+		lineageTag: aaaf86d0-9cb1-4119-b38d-b16b406d05e5
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Session length in minutes; 0 when cancelled
+	column 'Duration Minutes'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e930e49-a2ac-4587-9c28-a5f578e543ed
+		summarizeBy: none
+		sourceColumn: Duration Minutes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Sessions' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Session ID" = Int64.Type, #"Session Date" = date, #"Coach ID" = Int64.Type, #"Client ID" = Int64.Type, #"Program ID" = Int64.Type, #"Status" = text, #"Duration Minutes" = Int64.Type],
+				        {
+				        {5001, #date(2026, 1, 1), 1, 1001, 101, "Completed", 60},
+				        {5002, #date(2026, 2, 4), 2, 1002, 102, "Completed", 45},
+				        {5003, #date(2026, 3, 7), 3, 1003, 103, "Completed", 60},
+				        {5004, #date(2026, 4, 10), 4, 1004, 101, "Cancelled", 0},
+				        {5005, #date(2026, 5, 13), 5, 1005, 102, "Scheduled", 60},
+				        {5006, #date(2026, 6, 16), 1, 1006, 103, "Completed", 45},
+				        {5007, #date(2026, 1, 19), 2, 1001, 101, "Completed", 60},
+				        {5008, #date(2026, 2, 22), 3, 1002, 102, "Completed", 45},
+				        {5009, #date(2026, 3, 25), 4, 1003, 103, "Cancelled", 0},
+				        {5010, #date(2026, 4, 1), 5, 1004, 101, "Scheduled", 45},
+				        {5011, #date(2026, 5, 4), 1, 1005, 102, "Completed", 60},
+				        {5012, #date(2026, 6, 7), 2, 1006, 103, "Completed", 45},
+				        {5013, #date(2026, 1, 10), 3, 1001, 101, "Completed", 60},
+				        {5014, #date(2026, 2, 13), 4, 1002, 102, "Cancelled", 0},
+				        {5015, #date(2026, 3, 16), 5, 1003, 103, "Scheduled", 60},
+				        {5016, #date(2026, 4, 19), 1, 1004, 101, "Completed", 45},
+				        {5017, #date(2026, 5, 22), 2, 1005, 102, "Completed", 60},
+				        {5018, #date(2026, 6, 25), 3, 1006, 103, "Completed", 45},
+				        {5019, #date(2026, 1, 1), 4, 1001, 101, "Cancelled", 0},
+				        {5020, #date(2026, 2, 4), 5, 1002, 102, "Scheduled", 45},
+				        {5021, #date(2026, 3, 7), 1, 1003, 103, "Completed", 60},
+				        {5022, #date(2026, 4, 10), 2, 1004, 101, "Completed", 45},
+				        {5023, #date(2026, 5, 13), 3, 1005, 102, "Completed", 60},
+				        {5024, #date(2026, 6, 16), 4, 1006, 103, "Cancelled", 0}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

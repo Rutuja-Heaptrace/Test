@@ -1,0 +1,26 @@
+name: Power BI connection check
+
+# Run by hand to see which setup step is still missing; publishes nothing
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: powerbi-devtest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install requests==2.32.3
+
+      - name: Check sign-in, tenant setting, workspace access and gateway
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          PBI_WORKSPACE_ID: ${{ secrets.PBI_WORKSPACE_ID }}
+        run: python deploy/deploy.py --check

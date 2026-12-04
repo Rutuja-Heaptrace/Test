@@ -1,0 +1,51 @@
+/// Dummy coaching clients for the CI/CD POC
+table 'Dim Client'
+	lineageTag: 6bdaa19b-3162-43d7-a097-681462b199b6
+
+	/// Unique identifier of the client
+	column 'Client ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 64ef3958-0329-4be5-a0ba-8be2a28c307d
+		summarizeBy: none
+		sourceColumn: Client ID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Display name of the client
+	column 'Client Name'
+		dataType: string
+		lineageTag: 23cc5729-103d-4362-9498-65e0c5bc2757
+		summarizeBy: none
+		sourceColumn: Client Name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Company the client belongs to
+	column 'Enterprise'
+		dataType: string
+		lineageTag: 15cd0a7d-844f-49eb-87a6-96f657b647a5
+		summarizeBy: none
+		sourceColumn: Enterprise
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Client' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Client ID" = Int64.Type, #"Client Name" = text, #"Enterprise" = text],
+				        {
+				        {1001, "Client A", "Acme Corp"},
+				        {1002, "Client B", "Acme Corp"},
+				        {1003, "Client C", "Globex"},
+				        {1004, "Client D", "Globex"},
+				        {1005, "Client E", "Acme Corp"},
+				        {1006, "Client F", "Globex"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

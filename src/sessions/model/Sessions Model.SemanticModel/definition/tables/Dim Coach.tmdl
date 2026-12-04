@@ -1,0 +1,59 @@
+/// Dummy coaches for the CI/CD POC
+table 'Dim Coach'
+	lineageTag: 43034c6a-33f0-4ce5-98c2-0c6f39a57fde
+
+	/// Unique identifier of the coach
+	column 'Coach ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: def2acbc-88e3-4270-87e2-373a5b4dcc1b
+		summarizeBy: none
+		sourceColumn: Coach ID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Display name of the coach
+	column 'Coach Name'
+		dataType: string
+		lineageTag: 7c2b2893-323f-4f79-a41a-8e12fcce195b
+		summarizeBy: none
+		sourceColumn: Coach Name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Internal or External coach
+	column 'Coach Type'
+		dataType: string
+		lineageTag: da750c20-e0a1-4336-bd39-dc56746e18bc
+		summarizeBy: none
+		sourceColumn: Coach Type
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Country the coach is based in
+	column 'Country'
+		dataType: string
+		lineageTag: 616bf156-b0b5-43e0-b87e-9cb0cf800f91
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Coach' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Coach ID" = Int64.Type, #"Coach Name" = text, #"Coach Type" = text, #"Country" = text],
+				        {
+				        {1, "Asha Rao", "External", "United Kingdom"},
+				        {2, "Ben Carter", "External", "United States"},
+				        {3, "Chloe Martin", "Internal", "France"},
+				        {4, "Dev Patel", "External", "India"},
+				        {5, "Elena Rossi", "Internal", "Italy"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

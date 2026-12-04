@@ -1,0 +1,21 @@
+name: Power BI publish preview
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ['src/sessions/**']
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: List items that will publish on merge
+        run: python deploy/deploy.py --root src/sessions --base "${{ github.event.pull_request.base.sha }}" --head "${{ github.event.pull_request.head.sha }}" --dry-run

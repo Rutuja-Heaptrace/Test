@@ -1,0 +1,48 @@
+/// Dummy coaching programs for the CI/CD POC
+table 'Dim Program'
+	lineageTag: d2f2ff40-4c53-48d5-b72c-bf51c41e0e41
+
+	/// Unique identifier of the program
+	column 'Program ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a843a60-3acd-4e3e-9dc2-380b6c1bfe13
+		summarizeBy: none
+		sourceColumn: Program ID
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Name of the program
+	column 'Program Name'
+		dataType: string
+		lineageTag: 4fc73025-938d-457f-839b-6d3e3e2f5e06
+		summarizeBy: none
+		sourceColumn: Program Name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Company that owns the program
+	column 'Enterprise'
+		dataType: string
+		lineageTag: a927b0a8-a203-49e5-bae7-22fd08a6823d
+		summarizeBy: none
+		sourceColumn: Enterprise
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Program' = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [#"Program ID" = Int64.Type, #"Program Name" = text, #"Enterprise" = text],
+				        {
+				        {101, "Leadership Essentials", "Acme Corp"},
+				        {102, "New Manager Launch", "Globex"},
+				        {103, "Resilience at Work", "Acme Corp"}
+				        }
+				    )
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

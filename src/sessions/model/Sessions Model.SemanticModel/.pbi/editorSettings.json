@@ -1,0 +1,7 @@
+{
+  "version": "1.0",
+  "showHiddenFields": true,
+  "autodetectRelationships": false,
+  "relationshipImportEnabled": false,
+  "runBackgroundAnalysis": true
+}

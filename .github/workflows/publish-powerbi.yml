@@ -1,0 +1,51 @@
+name: Publish Power BI (DevTest)
+
+on:
+  push:
+    branches: [main]
+    paths: ['src/sessions/**']
+  workflow_dispatch:
+    inputs:
+      publish_all:
+        description: Publish every model and report, not just changed ones
+        type: boolean
+        default: false
+      allow_create:
+        description: Create items that do not exist in the workspace yet
+        type: boolean
+        default: false
+
+# Never run two publishes against the same workspace at once
+concurrency:
+  group: powerbi-devtest
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: powerbi-devtest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install requests==2.32.3
+
+      - name: Publish changed items
+        env:
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          PBI_WORKSPACE_ID: ${{ secrets.PBI_WORKSPACE_ID }}
+        run: |
+          ARGS="--root src/sessions"
+          if [ "${{ inputs.allow_create }}" = "true" ]; then ARGS="$ARGS --allow-create"; fi
+          if [ "${{ inputs.publish_all }}" = "true" ]; then
+            python deploy/deploy.py $ARGS --all
+          else
+            python deploy/deploy.py $ARGS --base "${{ github.event.before }}" --head "${{ github.sha }}"
+          fi
