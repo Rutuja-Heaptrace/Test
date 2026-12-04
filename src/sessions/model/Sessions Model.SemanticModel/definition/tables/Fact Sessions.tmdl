@@ -12,7 +12,7 @@ table 'Fact Sessions'
 		formatString: #,0
 		lineageTag: 196f1ee9-93bb-45d2-b57f-2b33ed6400ae
 
-	/// Total session time in hours
+	/// Total session time in hours, excluding cancelled sessions (duration 0)
 	measure 'Total Hours' = DIVIDE(SUM('Fact Sessions'[Duration Minutes]), 60)
 		formatString: #,0.0
 		lineageTag: 69927dd6-58e7-4947-b88b-9f6f7124e7bc
